@@ -85,7 +85,12 @@ nav:
       - UC 1.0 - logstash based (lab 4): v15/logstash.md
       - ETAP (lab 5): v15/etap.md
       - VA (lab 6): v15/va.md
-      - WINSTAP (lab 7): v15/winstap.md
+      # - WINSTAP (lab 7): v15/winstap.md
+      - Oracle monitoring options (lab 8): v15/oracle.md
+      - Policies and Reports basics (lab 9): v15/polrepbas.md
+      - VA result sets processing (lab 10): v15/varesultset.md
+      - LTR (lab 11): v15/ltr.md
+      - Edge Gateway (lab 12): v15/edge.md
 
       
   
