@@ -4,7 +4,7 @@
 
 1.	Connect to **ceratops** machine using *RDP* client.
 
-1.	In *File Explorer* got to `c:\bootcamp\zip` directory where you *GIM* installers for *Windows* are located. Extract archive for build 12.2_r120202259_1.
+1.	In *File Explorer* got to `c:\bootcamp\zip` directory where you *GIM* installers for *Windows* are located. Extract archive for build 12.2.x.p101_r120203346_1.
 ![image](../images/winstap1_v15.webp){ width="99%" }
  
 1.	Go to directory with just unpacked files and start *GIM client* installer – `Setup.exe`.
@@ -31,10 +31,10 @@
 ![image](../images/winstap8.webp){ width="99%" }
  
 1.	Wait for confirmation that *STAP* has been installed.
-![image](../images/winstap9.webp){ width="79%" }
+![image](../images/winstap9_v15.webp){ width="99%" }
  
 1.	**S-TAP Control** view on **coll1** should include now new *STAP* instance with IP address of our Windows machine. You should also see that instance discovery process identified *MSSQL* instances on this machine.
-![image](../images/winstap10.webp){ width="99%" } 
+![image](../images/winstap10_v15.webp){ width="99%" } 
 
 ## Traffic SELECT visibility	
 
@@ -52,21 +52,21 @@ SELECT 'QUERY FROM SMSS';
 
 ## GIM update
 
-1.	In **cm** UI open **Setup by client** to update *GIM client* to version **12.2_r120201205_1**. To see *Windows GIM client bundles* you must uncheck **Show only bundles** option! Then **Install** new version and confirm success.
-![image](../images/winstap14.webp){ width="99%" }
-![image](../images/winstap15.webp){ width="99%" }
+1.	In **cm** UI open **Setup by client** to update *GIM client* to version **12.2.x.102_r120204351_1**. To see *Windows GIM client bundles* you must uncheck **Show only bundles** option! Then **Install** new version and confirm success.
+![image](../images/winstap14_v15.webp){ width="99%" }
+![image](../images/winstap15_v15.webp){ width="99%" }
  
 1.	After successful upgrade check **GIM Process Monitor** view on **cm** to confirm that new version of *GIM client* has been deployed on **ceratops**.
-![image](../images/winstap16.webp){ width="99%" }
+![image](../images/winstap16_v15.webp){ width="99%" }
 
 1.	If the GIM client instance will have red status try to restart service **IBM Guardium Installation Manager** and check *GIM Process Monitor* again.
 ![image](../images/winstap17.webp){ width="99%" }
 
 ## STAP update
 
-1.	Now, upgrade *STAP* to version **12.2_r120202259_1**.
-![image](../images/winstap18.webp){ width="99%" }
-![image](../images/winstap19.webp){ width="99%" } 
+1.	Now, upgrade *STAP* to version **12.x.102_r120204351_1**.
+![image](../images/winstap18_v15.webp){ width="99%" }
+![image](../images/winstap19_v15.webp){ width="99%" } 
  
 1.	Afer successful uprade check version of installed *WINSTAP* in **S-TAP Status** report on **coll1**.
 ![image](../images/winstap20.webp){ width="99%" } 
