@@ -328,4 +328,18 @@ exit
     
 !!! note "Instructor notes:"
 
+!!! note "Demo notes:"
+    to start mysqld:
+    ```bash
+    systemctl start mysqld
+    systemctl unmask mysql-etap.service
+    systemctl daemon-reload
+    systemctl start mysql-etap.service
+    ```
+    to show encrypted traffic:
+    ```sql
+    mysql -P 63333 -h raptor.demo.guardium
+    SHOW SESSION STATUS LIKE 'Ssl_cipher';
+    SELECT 'ENCRYPTED SESSION ON ETAP PORT 63333 – QUADLET SERVICE';
+    ```
 

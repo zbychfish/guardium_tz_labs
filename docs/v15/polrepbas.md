@@ -604,14 +604,10 @@ select * from game.credit_cards limit 1;
  
 1.	Knowledge of the table structure opens the possibility for us to reference data indirectly through the mechanism of parameterized functions. A hypothetical bad guy can create a procedure like this one:
 ```sql
-SET search_path TO game;
-```
-and
-```sql
 CREATE FUNCTION get_table(tablename text)
 RETURNS SETOF record AS $$
 BEGIN
-    RETURN QUERY EXECUTE format('SELECT * FROM %I', tablename);
+    RETURN QUERY EXECUTE format('SELECT * FROM game.%I', tablename);
 END;
 $$ LANGUAGE plpgsql;
 ```
@@ -668,7 +664,7 @@ and
 CREATE FUNCTION get_table(tablename text)
 RETURNS SETOF record AS $$
 BEGIN
-    RETURN QUERY EXECUTE format('SELECT * FROM %I', tablename);
+    RETURN QUERY EXECUTE format('SELECT * FROM game.%I', tablename);
 END;
 $$ LANGUAGE plpgsql;
 ```
@@ -772,5 +768,73 @@ exit
 !!! note "Resources:"
         
 !!! note "Instructor notes:"
+
+!!! note "Demo notes:"
+    to show blocking capabilities on raptor:
+    ```sql
+    su - postgres
+    psql
+    \du
+    \dt *.*
+    SELECT * FROM game.customers LIMIT 10;
+    \q
+    exit
+    psql "postgresql://raptor.demo.guardium:5432/postgres?sslmode=require" -U jerry -W
+    \dt game.*
+    SELECT * FROM game.customers LIMIT 10;
+    DELETE FROM game.customers WHERE zip_code LIKE '44%';
+    SELECT * FROM game.credit_cards LIMIT 10;
+    exit
+    psql "postgresql://raptor.demo.guardium:5432/postgres?sslmode=require" -U tom -W
+    \dt game.*
+    SELECT * FROM game.customers;
+    SELECT * FROM game.credit_cards LIMIT 10;
+    \d game.credit_cards
+    SELECT card_id,customer_id FROM game.credit_cards LIMIT 10;
+    SELECT card_id,customer_id,card_number FROM game.credit_cards LIMIT 10;
+    exit
+    ```
+    to alert CREATE/DROP FUNCTION
+    ```sql
+    su - postgres
+    psql
+    
+    CREATE FUNCTION get_table(tablename text)
+    RETURNS SETOF record AS $$
+    BEGIN
+        RETURN QUERY EXECUTE format('SELECT * FROM game.%I', tablename);
+    END;
+    $$ LANGUAGE plpgsql;
+
+    SELECT * FROM get_table('credit_cards') AS t(cid uuid, userid uuid, cc character varying(30), cv character varying(12) ) LIMIT 1;
+
+    DROP FUNCTION get_table;
+    ```
+    to bypass blocking by table oid:
+    ```sql
+    su - postgres
+    psql
+    SELECT c.oid, n.nspname, c.relname FROM pg_catalog.pg_class c LEFT JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE c.relname OPERATOR(pg_catalog.~) '^(credit_cards)$' COLLATE pg_catalog.default AND n.nspname OPERATOR(pg_catalog.~) '^(game)$' COLLATE pg_catalog.default ORDER BY 2, 3;
+
+    DO $$
+    DECLARE
+        t_oid oid := 'game.credit_cards'::regclass;
+        sql text;
+        rec record;
+    BEGIN
+        sql := format(
+            'SELECT card_id, customer_id, card_number, card_validity FROM %s LIMIT 10',
+            t_oid::regclass
+        );
+
+        FOR rec IN EXECUTE sql
+        LOOP
+            RAISE NOTICE 'cid = %, cusid = %, cc = %, cv = %',
+                rec.card_id, rec.customer_id, rec.card_number, rec.card_validity;
+        END LOOP;
+    END;
+    $$;
+    ```
+
 
 

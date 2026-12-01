@@ -270,7 +270,7 @@ show unit type
     !!! note "patch installation values:"
         - Host: **raptor.demo.guardium**
         - User: **root** 
-        - Path: **/opt/guardium_tz_bootcamp_automation/upload/source_files/appliances/extensions/SqlGuard-12.0p90240_datalake_Sep_23_2026.tgz.enc.sig**
+        - Path: **/opt/guardium_tz_bootcamp_automation/upload/source_files/appliances/extensions/SqlGuard-12.0p90241_datalake_Oct_15_2026.tgz.enc.sig**
         - Port: **2223**
         - Password: **&lt;root password on raptor>**
      
@@ -425,7 +425,14 @@ grdapi get_datamart_info datamart_name="Export:Insights:v6:Session Log"
 
 !!! note "Resources:"
     
-    
 !!! note "Instructor notes:"
+
+!!! note "Demo notes:"
+    to show objetc store bucket on raptor:
+    ```bash
+    aws --profile seaweed --endpoint-url https://raptor.demo.guardium:8333 s3 ls
+    ```
+
+
 
 

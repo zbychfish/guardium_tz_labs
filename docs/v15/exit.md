@@ -222,3 +222,26 @@ systemctl stop informix-ifxserver
     
 !!! note "Instructor notes:"
 
+!!! note "Demo notes:"
+    to generate DB2 TCP and Shared memory traffic:
+    ```sql
+    su - db2inst1
+    db2 connect to mysample user db2inst1 
+    db2 "SELECT 'TCP/IP connection test' FROM sysibm.sysdummy1"
+    db2 connect to sample user db2inst1 
+    db2 "SELECT 'Shared Memory connection test' FROM sysibm.sysdummy1"
+    ```
+    to start informix:
+    ```bash
+    systemctl start informix-ifxserver
+    ```
+    to generate SSL traffic on informix:
+    ```sql
+    su - informix
+    export INFORMIXSERVER=ifxserver_ssl
+    dbaccess sysmaster -
+    SELECT sid, TRIM(net_client_name) AS client_protocol, net_client_type, net_protocol, net_options, net_read_cnt, net_write_cnt FROM sysnetworkio WHERE sid = DBINFO('sessionid');
+    SELECT 'Second try of INFORMIX session with SSL';
+    ```
+
+

@@ -672,3 +672,69 @@ show unit type
     
 !!! note "Instructor notes:"
 
+!!! note "Demo notes:"
+    to start S-TAP agent on sauropod from cm cli:
+    ```bash
+    grdapi gim_update_client_params paramName=STAP_ENABLED paramValue=1 clientIP=sauropod.demo.guardium
+    grdapi gim_schedule_install date=now clientIP=sauropod.demo.guardium
+    ```
+    to check traffic on Oracle on prem on sauropod:
+    ```sql
+    su - oracle
+    sql system@ORCLPDB1_BEQ
+    SELECT 'BEQ session to ORCLPDB1' FROM dual;
+    SELECT * FROM hr.employees FETCH FIRST 10 ROWS ONLY;
+    exit
+    sql system@ORCLPDB1_IPC
+    SELECT 'IPC session to ORCLPDB1' FROM dual;
+    ALTER SESSION SET CONTAINER = ORCLPDB1;
+    SELECT * FROM hr.employees FETCH FIRST 10 ROWS ONLY;
+    exit
+    sql system@ORCLPDB1
+    SELECT 'TCP session to ORCLPDB1' FROM dual;
+    SELECT * FROM hr.employees FETCH FIRST 10 ROWS ONLY;
+    exit
+    sql system@ORCLPDB1_SSL
+    SELECT 'TCPS encrypted session to ORCLPDB1' FROM dual;
+    SELECT * FROM hr.employees FETCH FIRST 10 ROWS ONLY;
+    exit
+    ```
+    to connect directly to Oracle in container on sauropod:
+    ```sql
+    su - oracle
+    sql system@//sauropod.demo.guardium:1522/ORCLPDB1
+    SELECT BANNER FROM V$VERSION WHERE BANNER LIKE 'Oracle Database%';
+    SELECT CDB FROM V$DATABASE;
+    SELECT VALUE AS ORACLE_UNIFIED_AUDIT_VALUE FROM V$OPTION WHERE PARAMETER = 'Unified Auditing';
+    ```
+    to start ETAP for oracle on raptor:
+    ```bash
+    systemctl unmask oracle-etap.service
+    systemctl daemon-reload
+    systemctl start oracle-etap.service
+    ```
+    to connect to Oracle container through ETAP, from sauropod:
+    ```sql
+    su - oracle
+    sql system@//raptor.demo.guardium:63334/ORCLPDB1
+    SELECT 'CONNECTION THROUGH ETAP' FROM DUAL;
+    SELECT BANNER FROM V$VERSION WHERE BANNER LIKE 'Oracle Database%';
+    SELECT CDB FROM V$DATABASE;
+    SELECT VALUE AS ORACLE_UNIFIED_AUDIT_VALUE FROM V$OPTION WHERE PARAMETER = 'Unified Auditing';
+    ```
+    to rebuild GAME_APP OUA policy on sauropod:
+    ```sql
+    su - oracle
+    sql secadmin@//sauropod.demo.guardium:1522/ORCLPDB1
+    NOAUDIT POLICY GAME_APP;
+    DROP AUDIT_POLICY GAME_APP;
+    BEGIN DECLARE v_cnt NUMBER; BEGIN SELECT COUNT(*) INTO v_cnt FROM audit_unified_policies WHERE policy_name='GAME_APP'; IF v_cnt=0 THEN EXECUTE IMMEDIATE 
+    
+    'CREATE AUDIT POLICY GAME_APP ACTIONS ALL ON game.customers, ALL ON game.credit_cards, ALL ON game.transactions, ALL ON game.extras, ALL ON game.features'; END IF; EXECUTE IMMEDIATE 'AUDIT POLICY GAME_APP'; END; END;
+  
+    /
+    BEGIN DBMS_SCHEDULER.create_job(job_name=>'ENSURE_GAME_APP_AUDIT', job_type=>'STORED_PROCEDURE', job_action=>'ENSURE_GAME_APP_AUDIT', repeat_interval=>'FREQ=MINUTELY;INTERVAL=45', enabled=>TRUE); END;
+
+    /
+    ```
+

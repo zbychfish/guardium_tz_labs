@@ -75,9 +75,9 @@ nav:
       - Oracle monitoring options (lab 10): v14/oracle.md
       - Policies and Reports basics (lab 11): v14/polrepbas.md
       - VA result sets processing (lab 12): v14/varesultset.md
-      - LTR (lab 12): v14/ltr.md
-      - Edge Gateway (lab 13): v14/edge.md
-      - GenAI - MCP (lab 14): v14/genaimcp.md
+      - LTR (lab 13): v14/ltr.md
+      - Edge Gateway (lab 14): v14/edge.md
+      - GenAI - MCP (lab 15): v14/genaimcp.md
   - V15 (under construction, use only with V15 release):
       - KTAP (lab 1): v15/ktap.md
       - ATAP (lab 2): v15/atap.md
@@ -91,6 +91,7 @@ nav:
       - VA result sets processing (lab 10): v15/varesultset.md
       - LTR (lab 11): v15/ltr.md
       - Edge Gateway (lab 12): v15/edge.md
+      - GenAI - MCP (lab 13): v15/genaimcp.md
 
       
   

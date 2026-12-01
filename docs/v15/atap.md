@@ -449,3 +449,18 @@ exit
 
 !!! note "Instructor notes:"
 
+!!! note "Demo notes:"
+    to generate encrypted traffic postgres:
+    ```sql
+    psql "postgresql://raptor.demo.guardium:5432/postgres?sslmode=disable" -U tom -W
+    SELECT * FROM pg_stat_ssl WHERE pid=(SELECT pid FROM pg_stat_activity WHERE query LIKE 'SELECT%');
+    SELECT 'TOM’s SESSION WITHOUT SSL';
+    ```
+    to generate mongo encrypted traffic:
+    ```sql
+    mongosh --tls --tlsAllowInvalidCertificates $MONGO_URI
+    show dbs
+    use sample_mflix
+    show tables
+    db.theaters.find()
+    ```
