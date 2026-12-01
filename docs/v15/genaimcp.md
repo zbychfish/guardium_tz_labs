@@ -16,12 +16,12 @@ show unit type
 ```
 ![TZ requests](../images/mcp2.webp){ width="49%" }
 
-1.	The next step is to install the *GenAI* extension on the **appnode2**. The extension is delivered as a special patch located in one of the directories on **raptor**. From the **cli** session on **appnode2**, run the installation command and provide the following parameters:
+1.	The next step is to install the *GenAI* extension on the **appnode2**. The extension is delivered as a special patch located in one of the directories on **raptor**. From the **cli** session on **appnode2**, run the installation command and provide the following parameters (patch number can be different on screenshots):
 
     !!! note ""
         - Host: **raptor.demo.guardium**
         - User: **root**
-        - File parth: **/opt/guardium_tz_bootcamp_automation/upload/source_files/appliances/extensions/SqlGuard-12.0p80020_genai_Jun_22_2026.tgz.enc.sig**
+        - File parth: **/opt/guardium_tz_bootcamp_automation/upload/source_files/appliances/extensions/SqlGuard-12.0p81240_genai_Sep_24_2026.tgz.enc.sig**
         - Port: **2223**
         - Password: **&lt;default service password>**
 
@@ -167,3 +167,9 @@ If you have other *MCP* servers defined, add our one by inserting addition membe
 !!! note "Resources:"
     
 !!! note "Instructor notes:"
+
+!!! note "Demo notes:"
+    to get GenAI API key created during automation:
+    ```bash
+    cat /opt/guardium_tz_bootcamp_automation/.genai_ap
+    ```
