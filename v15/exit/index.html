@@ -767,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    LTR (lab 12)
+    LTR (lab 13)
   
 
     
@@ -795,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Edge Gateway (lab 13)
+    Edge Gateway (lab 14)
   
 
     
@@ -823,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    GenAI - MCP (lab 14)
+    GenAI - MCP (lab 15)
   
 
     
@@ -1339,6 +1339,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genaimcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenAI - MCP (lab 13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1713,6 +1741,26 @@ Close database session inserting <span class="keys"><kbd class="key-control">Ctr
 </div>
 <div class="admonition note">
 <p class="admonition-title">Instructor notes:</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Demo notes:</p>
+<p>to generate DB2 TCP and Shared memory traffic:
+</p><div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">db2inst1</span>
+<span class="n">db2</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">mysample</span><span class="w"> </span><span class="k">user</span><span class="w"> </span><span class="n">db2inst1</span><span class="w"> </span>
+<span class="n">db2</span><span class="w"> </span><span class="ss">"SELECT 'TCP/IP connection test' FROM sysibm.sysdummy1"</span>
+<span class="n">db2</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">sample</span><span class="w"> </span><span class="k">user</span><span class="w"> </span><span class="n">db2inst1</span><span class="w"> </span>
+<span class="n">db2</span><span class="w"> </span><span class="ss">"SELECT 'Shared Memory connection test' FROM sysibm.sysdummy1"</span>
+</code></pre></div>
+to start informix:
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>informix-ifxserver
+</code></pre></div>
+to generate SSL traffic on informix:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">informix</span>
+<span class="n">export</span><span class="w"> </span><span class="n">INFORMIXSERVER</span><span class="o">=</span><span class="n">ifxserver_ssl</span>
+<span class="n">dbaccess</span><span class="w"> </span><span class="n">sysmaster</span><span class="w"> </span><span class="o">-</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">sid</span><span class="p">,</span><span class="w"> </span><span class="k">TRIM</span><span class="p">(</span><span class="n">net_client_name</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">client_protocol</span><span class="p">,</span><span class="w"> </span><span class="n">net_client_type</span><span class="p">,</span><span class="w"> </span><span class="n">net_protocol</span><span class="p">,</span><span class="w"> </span><span class="n">net_options</span><span class="p">,</span><span class="w"> </span><span class="n">net_read_cnt</span><span class="p">,</span><span class="w"> </span><span class="n">net_write_cnt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sysnetworkio</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DBINFO</span><span class="p">(</span><span class="s1">'sessionid'</span><span class="p">);</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'Second try of INFORMIX session with SSL'</span><span class="p">;</span>
+</code></pre></div><p></p>
 </div>
 
 

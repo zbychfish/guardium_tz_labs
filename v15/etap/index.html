@@ -767,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    LTR (lab 12)
+    LTR (lab 13)
   
 
     
@@ -795,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Edge Gateway (lab 13)
+    Edge Gateway (lab 14)
   
 
     
@@ -823,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    GenAI - MCP (lab 14)
+    GenAI - MCP (lab 15)
   
 
     
@@ -1361,6 +1361,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genaimcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenAI - MCP (lab 13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1877,6 +1905,20 @@ podman<span class="w"> </span>rm<span class="w"> </span>&lt;container_id&gt;
 </div>
 <div class="admonition note">
 <p class="admonition-title">Instructor notes:</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Demo notes:</p>
+<p>to start mysqld:
+</p><div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysqld
+systemctl<span class="w"> </span>unmask<span class="w"> </span>mysql-etap.service
+systemctl<span class="w"> </span>daemon-reload
+systemctl<span class="w"> </span>start<span class="w"> </span>mysql-etap.service
+</code></pre></div>
+to show encrypted traffic:
+<div class="highlight"><pre><span></span><code><span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">P</span><span class="w"> </span><span class="mi">63333</span><span class="w"> </span><span class="o">-</span><span class="n">h</span><span class="w"> </span><span class="n">raptor</span><span class="p">.</span><span class="n">demo</span><span class="p">.</span><span class="n">guardium</span>
+<span class="k">SHOW</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'Ssl_cipher'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'ENCRYPTED SESSION ON ETAP PORT 63333 – QUADLET SERVICE'</span><span class="p">;</span>
+</code></pre></div><p></p>
 </div>
 
 

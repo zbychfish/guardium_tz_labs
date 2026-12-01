@@ -767,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    LTR (lab 12)
+    LTR (lab 13)
   
 
     
@@ -795,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Edge Gateway (lab 13)
+    Edge Gateway (lab 14)
   
 
     
@@ -823,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    GenAI - MCP (lab 14)
+    GenAI - MCP (lab 15)
   
 
     
@@ -1381,6 +1381,34 @@
     
   
     Edge Gateway (lab 12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genaimcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenAI - MCP (lab 13)
   
 
     
@@ -2421,6 +2449,67 @@ dnf<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </s
 </div>
 <div class="admonition note">
 <p class="admonition-title">Instructor notes:</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Demo notes:</p>
+<p>to start S-TAP agent on sauropod from cm cli:
+</p><div class="highlight"><pre><span></span><code>grdapi<span class="w"> </span>gim_update_client_params<span class="w"> </span><span class="nv">paramName</span><span class="o">=</span>STAP_ENABLED<span class="w"> </span><span class="nv">paramValue</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">clientIP</span><span class="o">=</span>sauropod.demo.guardium
+grdapi<span class="w"> </span>gim_schedule_install<span class="w"> </span><span class="nv">date</span><span class="o">=</span>now<span class="w"> </span><span class="nv">clientIP</span><span class="o">=</span>sauropod.demo.guardium
+</code></pre></div>
+to check traffic on Oracle on prem on sauropod:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">oracle</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@</span><span class="n">ORCLPDB1_BEQ</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'BEQ session to ORCLPDB1'</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dual</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">employees</span><span class="w"> </span><span class="k">FETCH</span><span class="w"> </span><span class="k">FIRST</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+<span class="n">exit</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@</span><span class="n">ORCLPDB1_IPC</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'IPC session to ORCLPDB1'</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dual</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">CONTAINER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ORCLPDB1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">employees</span><span class="w"> </span><span class="k">FETCH</span><span class="w"> </span><span class="k">FIRST</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+<span class="n">exit</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@</span><span class="n">ORCLPDB1</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'TCP session to ORCLPDB1'</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dual</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">employees</span><span class="w"> </span><span class="k">FETCH</span><span class="w"> </span><span class="k">FIRST</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+<span class="n">exit</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@</span><span class="n">ORCLPDB1_SSL</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'TCPS encrypted session to ORCLPDB1'</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dual</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">employees</span><span class="w"> </span><span class="k">FETCH</span><span class="w"> </span><span class="k">FIRST</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+<span class="n">exit</span>
+</code></pre></div>
+to connect directly to Oracle in container on sauropod:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">oracle</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@//</span><span class="n">sauropod</span><span class="p">.</span><span class="n">demo</span><span class="p">.</span><span class="n">guardium</span><span class="p">:</span><span class="mi">1522</span><span class="o">/</span><span class="n">ORCLPDB1</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">BANNER</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$VERSION</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">BANNER</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'Oracle Database%'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">CDB</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$DATABASE</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">VALUE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ORACLE_UNIFIED_AUDIT_VALUE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$OPTION</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Unified Auditing'</span><span class="p">;</span>
+</code></pre></div>
+to start ETAP for oracle on raptor:
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>unmask<span class="w"> </span>oracle-etap.service
+systemctl<span class="w"> </span>daemon-reload
+systemctl<span class="w"> </span>start<span class="w"> </span>oracle-etap.service
+</code></pre></div>
+to connect to Oracle container through ETAP, from sauropod:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">oracle</span>
+<span class="k">sql</span><span class="w"> </span><span class="k">system</span><span class="o">@//</span><span class="n">raptor</span><span class="p">.</span><span class="n">demo</span><span class="p">.</span><span class="n">guardium</span><span class="p">:</span><span class="mi">63334</span><span class="o">/</span><span class="n">ORCLPDB1</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'CONNECTION THROUGH ETAP'</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">DUAL</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">BANNER</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$VERSION</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">BANNER</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'Oracle Database%'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">CDB</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$DATABASE</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">VALUE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ORACLE_UNIFIED_AUDIT_VALUE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$OPTION</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Unified Auditing'</span><span class="p">;</span>
+</code></pre></div>
+to rebuild GAME_APP OUA policy on sauropod:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">oracle</span>
+<span class="k">sql</span><span class="w"> </span><span class="n">secadmin</span><span class="o">@//</span><span class="n">sauropod</span><span class="p">.</span><span class="n">demo</span><span class="p">.</span><span class="n">guardium</span><span class="p">:</span><span class="mi">1522</span><span class="o">/</span><span class="n">ORCLPDB1</span>
+<span class="n">NOAUDIT</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">GAME_APP</span><span class="p">;</span>
+<span class="k">DROP</span><span class="w"> </span><span class="n">AUDIT_POLICY</span><span class="w"> </span><span class="n">GAME_APP</span><span class="p">;</span>
+<span class="k">BEGIN</span><span class="w"> </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">v_cnt</span><span class="w"> </span><span class="nb">NUMBER</span><span class="p">;</span><span class="w"> </span><span class="k">BEGIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_cnt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">audit_unified_policies</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">policy_name</span><span class="o">=</span><span class="s1">'GAME_APP'</span><span class="p">;</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="n">v_cnt</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">IMMEDIATE</span><span class="w"> </span>
+
+<span class="s1">'CREATE AUDIT POLICY GAME_APP ACTIONS ALL ON game.customers, ALL ON game.credit_cards, ALL ON game.transactions, ALL ON game.extras, ALL ON game.features'</span><span class="p">;</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">IMMEDIATE</span><span class="w"> </span><span class="s1">'AUDIT POLICY GAME_APP'</span><span class="p">;</span><span class="w"> </span><span class="k">END</span><span class="p">;</span><span class="w"> </span><span class="k">END</span><span class="p">;</span>
+
+<span class="o">/</span>
+<span class="k">BEGIN</span><span class="w"> </span><span class="n">DBMS_SCHEDULER</span><span class="p">.</span><span class="n">create_job</span><span class="p">(</span><span class="n">job_name</span><span class="o">=&gt;</span><span class="s1">'ENSURE_GAME_APP_AUDIT'</span><span class="p">,</span><span class="w"> </span><span class="n">job_type</span><span class="o">=&gt;</span><span class="s1">'STORED_PROCEDURE'</span><span class="p">,</span><span class="w"> </span><span class="n">job_action</span><span class="o">=&gt;</span><span class="s1">'ENSURE_GAME_APP_AUDIT'</span><span class="p">,</span><span class="w"> </span><span class="n">repeat_interval</span><span class="o">=&gt;</span><span class="s1">'FREQ=MINUTELY;INTERVAL=45'</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="o">=&gt;</span><span class="k">TRUE</span><span class="p">);</span><span class="w"> </span><span class="k">END</span><span class="p">;</span>
+
+<span class="o">/</span>
+</code></pre></div><p></p>
 </div>
 
 

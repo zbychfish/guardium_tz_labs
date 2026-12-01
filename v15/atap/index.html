@@ -767,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    LTR (lab 12)
+    LTR (lab 13)
   
 
     
@@ -795,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Edge Gateway (lab 13)
+    Edge Gateway (lab 14)
   
 
     
@@ -823,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    GenAI - MCP (lab 14)
+    GenAI - MCP (lab 15)
   
 
     
@@ -1370,6 +1370,34 @@
     
   
     Edge Gateway (lab 12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genaimcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenAI - MCP (lab 13)
   
 
     
@@ -2107,6 +2135,21 @@ systemctl<span class="w"> </span>start<span class="w"> </span>mongod
 </div>
 <div class="admonition note">
 <p class="admonition-title">Instructor notes:</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Demo notes:</p>
+<p>to generate encrypted traffic postgres:
+</p><div class="highlight"><pre><span></span><code><span class="n">psql</span><span class="w"> </span><span class="ss">"postgresql://raptor.demo.guardium:5432/postgres?sslmode=disable"</span><span class="w"> </span><span class="o">-</span><span class="n">U</span><span class="w"> </span><span class="n">tom</span><span class="w"> </span><span class="o">-</span><span class="n">W</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="o">=</span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'SELECT%'</span><span class="p">);</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="s1">'TOM’s SESSION WITHOUT SSL'</span><span class="p">;</span>
+</code></pre></div>
+to generate mongo encrypted traffic:
+<div class="highlight"><pre><span></span><code><span class="n">mongosh</span><span class="w"> </span><span class="c1">--tls --tlsAllowInvalidCertificates $MONGO_URI</span>
+<span class="k">show</span><span class="w"> </span><span class="n">dbs</span>
+<span class="n">use</span><span class="w"> </span><span class="n">sample_mflix</span>
+<span class="k">show</span><span class="w"> </span><span class="n">tables</span>
+<span class="n">db</span><span class="p">.</span><span class="n">theaters</span><span class="p">.</span><span class="n">find</span><span class="p">()</span>
+</code></pre></div><p></p>
 </div>
 
 

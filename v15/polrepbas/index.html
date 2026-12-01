@@ -767,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    LTR (lab 12)
+    LTR (lab 13)
   
 
     
@@ -795,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Edge Gateway (lab 13)
+    Edge Gateway (lab 14)
   
 
     
@@ -823,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    GenAI - MCP (lab 14)
+    GenAI - MCP (lab 15)
   
 
     
@@ -1425,6 +1425,34 @@
     
   
     Edge Gateway (lab 12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genaimcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenAI - MCP (lab 13)
   
 
     
@@ -2475,13 +2503,10 @@ As expected, the administrator was able to view customer data, but the attempt t
 </li>
 <li>
 <p>Knowledge of the table structure opens the possibility for us to reference data indirectly through the mechanism of parameterized functions. A hypothetical bad guy can create a procedure like this one:
-</p><div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">game</span><span class="p">;</span>
-</code></pre></div>
-and
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_table</span><span class="p">(</span><span class="n">tablename</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span>
+</p><div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_table</span><span class="p">(</span><span class="n">tablename</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span>
 <span class="k">RETURNS</span><span class="w"> </span><span class="k">SETOF</span><span class="w"> </span><span class="n">record</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
 <span class="k">BEGIN</span>
-<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="s1">'SELECT * FROM %I'</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">);</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="s1">'SELECT * FROM game.%I'</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">);</span>
 <span class="k">END</span><span class="p">;</span>
 <span class="err">$$</span><span class="w"> </span><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span><span class="p">;</span>
 </code></pre></div>
@@ -2545,7 +2570,7 @@ and
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_table</span><span class="p">(</span><span class="n">tablename</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span>
 <span class="k">RETURNS</span><span class="w"> </span><span class="k">SETOF</span><span class="w"> </span><span class="n">record</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
 <span class="k">BEGIN</span>
-<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="s1">'SELECT * FROM %I'</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">);</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="s1">'SELECT * FROM game.%I'</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">);</span>
 <span class="k">END</span><span class="p">;</span>
 <span class="err">$$</span><span class="w"> </span><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span><span class="p">;</span>
 </code></pre></div>
@@ -2663,6 +2688,71 @@ and
 </div>
 <div class="admonition note">
 <p class="admonition-title">Instructor notes:</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Demo notes:</p>
+<p>to show blocking capabilities on raptor:
+</p><div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">postgres</span>
+<span class="n">psql</span>
+<span class="err">\</span><span class="n">du</span>
+<span class="err">\</span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="err">\</span><span class="n">q</span>
+<span class="n">exit</span>
+<span class="n">psql</span><span class="w"> </span><span class="ss">"postgresql://raptor.demo.guardium:5432/postgres?sslmode=require"</span><span class="w"> </span><span class="o">-</span><span class="n">U</span><span class="w"> </span><span class="n">jerry</span><span class="w"> </span><span class="o">-</span><span class="n">W</span>
+<span class="err">\</span><span class="n">dt</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="o">*</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">zip_code</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'44%'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">credit_cards</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">exit</span>
+<span class="n">psql</span><span class="w"> </span><span class="ss">"postgresql://raptor.demo.guardium:5432/postgres?sslmode=require"</span><span class="w"> </span><span class="o">-</span><span class="n">U</span><span class="w"> </span><span class="n">tom</span><span class="w"> </span><span class="o">-</span><span class="n">W</span>
+<span class="err">\</span><span class="n">dt</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="o">*</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">customers</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">credit_cards</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">credit_cards</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">card_id</span><span class="p">,</span><span class="n">customer_id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">credit_cards</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">card_id</span><span class="p">,</span><span class="n">customer_id</span><span class="p">,</span><span class="n">card_number</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">credit_cards</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">exit</span>
+</code></pre></div>
+to alert CREATE/DROP FUNCTION
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">postgres</span>
+<span class="n">psql</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_table</span><span class="p">(</span><span class="n">tablename</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span>
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">SETOF</span><span class="w"> </span><span class="n">record</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="s1">'SELECT * FROM game.%I'</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">);</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="err">$$</span><span class="w"> </span><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">get_table</span><span class="p">(</span><span class="s1">'credit_cards'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">cid</span><span class="w"> </span><span class="n">uuid</span><span class="p">,</span><span class="w"> </span><span class="n">userid</span><span class="w"> </span><span class="n">uuid</span><span class="p">,</span><span class="w"> </span><span class="n">cc</span><span class="w"> </span><span class="nb">character</span><span class="w"> </span><span class="nb">varying</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="n">cv</span><span class="w"> </span><span class="nb">character</span><span class="w"> </span><span class="nb">varying</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="k">DROP</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_table</span><span class="p">;</span>
+</code></pre></div>
+to bypass blocking by table oid:
+<div class="highlight"><pre><span></span><code><span class="n">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">postgres</span>
+<span class="n">psql</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_catalog</span><span class="p">.</span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_catalog</span><span class="p">.</span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relnamespace</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="w"> </span><span class="k">OPERATOR</span><span class="p">(</span><span class="n">pg_catalog</span><span class="p">.</span><span class="o">~</span><span class="p">)</span><span class="w"> </span><span class="s1">'^(credit_cards)$'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">pg_catalog</span><span class="p">.</span><span class="k">default</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="k">OPERATOR</span><span class="p">(</span><span class="n">pg_catalog</span><span class="p">.</span><span class="o">~</span><span class="p">)</span><span class="w"> </span><span class="s1">'^(game)$'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">pg_catalog</span><span class="p">.</span><span class="k">default</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="k">DO</span><span class="w"> </span><span class="err">$$</span>
+<span class="k">DECLARE</span>
+<span class="w">    </span><span class="n">t_oid</span><span class="w"> </span><span class="n">oid</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="s1">'game.credit_cards'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+<span class="w">    </span><span class="k">sql</span><span class="w"> </span><span class="nb">text</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rec</span><span class="w"> </span><span class="n">record</span><span class="p">;</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">sql</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">format</span><span class="p">(</span>
+<span class="w">        </span><span class="s1">'SELECT card_id, customer_id, card_number, card_validity FROM %s LIMIT 10'</span><span class="p">,</span>
+<span class="w">        </span><span class="n">t_oid</span><span class="p">::</span><span class="n">regclass</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="n">rec</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">sql</span>
+<span class="w">    </span><span class="n">LOOP</span>
+<span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="n">NOTICE</span><span class="w"> </span><span class="s1">'cid = %, cusid = %, cc = %, cv = %'</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rec</span><span class="p">.</span><span class="n">card_id</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">.</span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">.</span><span class="n">card_number</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">.</span><span class="n">card_validity</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="n">LOOP</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="err">$$</span><span class="p">;</span>
+</code></pre></div><p></p>
 </div>
 
 
